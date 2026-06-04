@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berk Tanriverdio | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:         #f0f4ff;
+      --bg2:        #e8edf8;
+      --card:       #ffffff;
+      --text:       #0f172a;
+      --text2:      #334155;
+      --muted:      #64748b;
+      --line:       #e2e8f0;
+      --accent:     #2563eb;
+      --accent2:    #1d4ed8;
+      --accent3:    #3b82f6;
+      --purple:     #7c3aed;
+      --purple2:    #6d28d9;
+      --green:      #10b981;
+      --shadow:     0 4px 24px rgba(0,0,0,.07);
+      --shadow-lg:  0 20px 60px rgba(0,0,0,.11);
+      --radius:     20px;
+      --radius-sm:  12px;
+      --max:        1140px;
+      --nav-h:      68px;
+      --ease:       .25s cubic-bezier(.4,0,.2,1);
+    }
+    [data-theme="dark"] {
+      --bg:   #080d1a;
+      --bg2:  #0f1624;
+      --card: #141c2e;
+      --text: #f1f5f9;
+      --text2:#cbd5e1;
+      --muted:#8899aa;
+      --line: #1e2d42;
+      --shadow:    0 4px 24px rgba(0,0,0,.4);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+      transition: background var(--ease), color var(--ease);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* scroll bar */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 9999;
+      background: linear-gradient(90deg, var(--accent), #60a5fa, var(--green));
+      transition: width .1s linear;
+    }
+
+    /* ── Nav ───────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100; height: var(--nav-h);
+      background: rgba(255,255,255,.84); backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--line);
+      transition: background var(--ease), border-color var(--ease);
+    }
+    [data-theme="dark"] nav { background: rgba(8,13,26,.88); }
+    .nav-inner {
+      width: min(94%, var(--max)); margin: 0 auto; height: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo { font-size: 1.1rem; font-weight: 900; letter-spacing: -.4px; color: var(--accent); }
+    .nav-links { display: flex; gap: 2px; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 6px 14px; border-radius: 999px; font-size: .875rem; font-weight: 500;
+      color: var(--text2); transition: background var(--ease), color var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--accent); color: #fff; }
+    .nav-links a.pill { background: var(--accent); color: #fff; font-weight: 600; }
+    .nav-links a.pill:hover { background: var(--accent2); }
+    #theme-toggle {
+      background: none; border: 1.5px solid var(--line); border-radius: 999px;
+      width: 38px; height: 38px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: border-color var(--ease), transform var(--ease);
+    }
+    #theme-toggle:hover { transform: rotate(18deg); border-color: var(--accent); }
+    #theme-toggle svg { width: 16px; height: 16px; stroke: var(--text2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #nav-toggle {
+      display: none; background: none; border: 1.5px solid var(--line); border-radius: 10px;
+      width: 38px; height: 38px; cursor: pointer;
+      flex-direction: column; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0;
+    }
+    #nav-toggle span { display: block; width: 18px; height: 2px; background: var(--text); border-radius: 2px; transition: transform var(--ease), opacity var(--ease); }
+    #nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #nav-toggle.open span:nth-child(2) { opacity: 0; }
+    #nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Hero ──────────────────────────────────────────────── */
+    header {
+      background: linear-gradient(145deg, #08184a 0%, #1a3580 45%, #2563eb 85%, #3b82f6 100%);
+      color: #fff; padding: calc(var(--nav-h) + 16px) 0 88px; position: relative; overflow: hidden;
+    }
+    header::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(96,165,250,.18) 0%, transparent 70%);
+    }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; }
+    .blob-1 { width: 500px; height: 500px; background: rgba(96,165,250,.22); top: -160px; right: -80px; }
+    .blob-2 { width: 340px; height: 340px; background: rgba(129,140,248,.18); bottom: -80px; left: -60px; }
+    .hero {
+      width: min(94%, var(--max)); margin: 0 auto; position: relative; z-index: 1;
+      display: grid; grid-template-columns: 230px 1fr 260px; gap: 52px; align-items: center;
+    }
+    .hero-photo img {
+      width: 210px; height: 210px; object-fit: cover; object-position: center top;
+      border-radius: 50%; border: 4px solid rgba(255,255,255,.22);
+      box-shadow: 0 0 0 14px rgba(255,255,255,.07), 0 24px 48px rgba(0,0,0,.28);
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+    .live-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px; padding: 5px 15px; font-size: .78rem; font-weight: 600;
+      letter-spacing: .6px; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .live-chip .dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; animation: pulse 2.2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+    .hero-text h1 {
+      font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 900; line-height: 1.03;
+      letter-spacing: -2px; margin-bottom: 8px;
+    }
+    .grad { background: linear-gradient(135deg,#93c5fd,#dbeafe); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .hero-sub { font-size: 1.1rem; font-weight: 600; color: rgba(255,255,255,.65); margin-bottom: 18px; min-height: 1.5em; }
+    #tw::after { content:'|'; animation: blink .75s step-end infinite; }
+    @keyframes blink { 50%{opacity:0} }
+    .hero-text p { color: rgba(255,255,255,.8); font-size: .97rem; max-width: 520px; margin-bottom: 30px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 11px 22px;
+      border-radius: 999px; font-weight: 700; font-size: .88rem;
+      transition: transform var(--ease), box-shadow var(--ease), background var(--ease); border: none; cursor: pointer;
+    }
+    .btn-white { background: #fff; color: var(--accent2); box-shadow: 0 4px 16px rgba(0,0,0,.14); }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .btn-outline { border: 1.5px solid rgba(255,255,255,.38); color: #fff; background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
+    .side-card {
+      background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
+      border-radius: 22px; padding: 26px; backdrop-filter: blur(24px);
+    }
+    .side-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: 16px; }
+    .side-card ul { list-style: none; display: grid; gap: 11px; }
+    .side-card li { display: flex; align-items: flex-start; gap: 10px; font-size: .87rem; color: rgba(255,255,255,.88); line-height: 1.45; }
+    .ck {
+      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+      background: rgba(74,222,128,.2); border: 1.5px solid rgba(74,222,128,.45);
+      display: flex; align-items: center; justify-content: center; font-size: .6rem;
+    }
+
+    /* ── Stats ─────────────────────────────────────────────── */
+    .stats-bar { background: var(--card); border-bottom: 1px solid var(--line); }
+    .stats-inner { width: min(94%, var(--max)); margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); }
+    .stat { padding: 22px 20px; text-align: center; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: none; }
+    .stat-n { font-size: 2rem; font-weight: 900; letter-spacing: -1.5px; color: var(--accent); line-height: 1; }
+    .stat-l { font-size: .78rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+    /* ── Main layout ───────────────────────────────────────── */
+    main { width: min(94%, var(--max)); margin: 0 auto; padding: 52px 0 64px; display: grid; gap: 28px; }
+    .card {
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 44px; border: 1px solid var(--line);
+      transition: background var(--ease), border-color var(--ease);
+    }
+
+    /* ── Reveal ────────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── Section label / title ─────────────────────────────── */
+    .s-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .72rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    .s-label::before { content: ''; width: 18px; height: 2px; background: var(--accent); border-radius: 2px; }
+    .s-label.purple { color: var(--purple); }
+    .s-label.purple::before { background: var(--purple); }
+    .s-title { font-size: clamp(1.65rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -.5px; margin-bottom: 10px; line-height: 1.15; }
+    .s-sub { color: var(--muted); max-width: 640px; margin-bottom: 34px; font-size: .95rem; line-height: 1.75; }
+    .rule { width: 44px; height: 4px; background: linear-gradient(90deg, var(--accent), var(--accent3)); border-radius: 2px; margin-bottom: 30px; }
+    .rule.purple { background: linear-gradient(90deg, var(--purple), #a78bfa); }
+
+    /* ── Grid ──────────────────────────────────────────────── */
+    .g2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+
+    /* ── Info box ──────────────────────────────────────────── */
+    .box {
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 26px;
+      transition: background var(--ease), border-color var(--ease);
+    }
+    .box h3 { font-size: .95rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 9px; }
+    .box h3 svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .box p { color: var(--muted); font-size: .9rem; line-height: 1.75; }
+    .box ul { padding-left: 16px; }
+    .box ul li { color: var(--muted); font-size: .9rem; line-height: 1.75; margin-bottom: 5px; }
+
+    /* ── Value boxes ───────────────────────────────────────── */
+    .vbox {
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 30px 24px; text-align: center;
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+    .vbox:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .vicon {
+      width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 16px;
+    }
+    .vicon svg { width: 24px; height: 24px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .vbox h3 { font-size: .95rem; font-weight: 700; margin-bottom: 8px; }
+    .vbox p { color: var(--muted); font-size: .87rem; line-height: 1.65; }
+
+    /* ── Timeline ──────────────────────────────────────────── */
+    .tl { display: grid; gap: 14px; }
+    .ti {
+      background: var(--bg); border: 1px solid var(--line);
+      border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: 24px 26px;
+      transition: transform var(--ease);
+    }
+    .ti:hover { transform: translateX(5px); }
+    .ti.purple { border-left-color: var(--purple); }
+    .ti.green  { border-left-color: var(--green); }
+    .ti-badge {
+      display: inline-flex; align-items: center;
+      font-size: .7rem; font-weight: 700; letter-spacing: .9px; text-transform: uppercase;
+      color: var(--accent); background: rgba(37,99,235,.1); border-radius: 999px;
+      padding: 3px 10px; margin-bottom: 10px;
+    }
+    .ti-badge.purple { color: var(--purple); background: rgba(124,58,237,.1); }
+    .ti-badge.green  { color: var(--green);  background: rgba(16,185,129,.1); }
+    .ti h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .ti p  { color: var(--muted); font-size: .9rem; line-height: 1.72; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .tag {
+      font-size: .76rem; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+      background: rgba(37,99,235,.09); color: var(--accent);
+    }
+    .tag.purple { background: rgba(124,58,237,.09); color: var(--purple); }
+    .tag.green  { background: rgba(16,185,129,.09); color: var(--green); }
+
+    /* ── Cycle header ──────────────────────────────────────── */
+    .cy-head {
+      display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
+      font-size: .75rem; font-weight: 700; letter-spacing: .7px; text-transform: uppercase;
+      padding: 6px 16px; margin-bottom: 18px; margin-top: 4px;
+    }
+    .cy-head.blue   { background: rgba(37,99,235,.1);  color: var(--accent); border: 1px solid rgba(37,99,235,.2); }
+    .cy-head.purple { background: rgba(124,58,237,.1); color: var(--purple); border: 1px solid rgba(124,58,237,.2); }
+
+    /* ── Project cards ─────────────────────────────────────── */
+    .pcard {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+    .pcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .pcard-top { padding: 22px 26px; border-bottom: 1px solid var(--line); }
+    .pcard-top.blue   { background: linear-gradient(135deg, #dbeafe, #eff6ff); }
+    .pcard-top.purple { background: linear-gradient(135deg, #ede9fe, #f5f3ff); }
+    [data-theme="dark"] .pcard-top.blue   { background: linear-gradient(135deg, rgba(37,99,235,.2), rgba(59,130,246,.08)); }
+    [data-theme="dark"] .pcard-top.purple { background: linear-gradient(135deg, rgba(124,58,237,.22), rgba(139,92,246,.08)); }
+    .pcard-cat { font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+    .pcard-cat.blue   { color: var(--accent); }
+    .pcard-cat.purple { color: var(--purple); }
+    .pcard-top h3 { font-size: 1.05rem; font-weight: 700; }
+    .pcard-body { padding: 22px 26px; flex: 1; }
+    .pcard-body p { color: var(--muted); font-size: .88rem; line-height: 1.72; margin-bottom: 10px; }
+    .pcard-body p:last-of-type { margin-bottom: 0; }
+    .p2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+
+    /* ── AR badge ──────────────────────────────────────────── */
+    .ar-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.28);
+      color: var(--purple); border-radius: 999px; padding: 4px 13px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .ar-chip .d { width: 6px; height: 6px; background: var(--purple); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+
+    /* ── Image showcase ────────────────────────────────────── */
+    .img-wrap {
+      margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+      overflow: hidden; background: var(--bg);
+    }
+    .img-wrap.dark { background: #06070f; border-color: #1a1b2e; }
+    .img-wrap img { width: 100%; object-fit: cover; display: block; }
+    .img-wrap img.pad { padding: 18px 18px 8px; object-fit: contain; max-width: 380px; margin: 0 auto; }
+    .img-cap { padding: 10px 18px 16px; color: var(--muted); text-align: center; font-size: .82rem; line-height: 1.5; }
+    .img-wrap.dark .img-cap { color: #6b7a8d; }
+
+    /* ── Skills ────────────────────────────────────────────── */
+    .sk-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .sk-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .sk-name { font-size: .87rem; font-weight: 600; }
+    .sk-pct  { font-size: .76rem; color: var(--muted); }
+    .sk-bar  { height: 5px; background: var(--bg2); border-radius: 999px; overflow: hidden; }
+    .sk-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent3)); transition: width 1.1s cubic-bezier(.4,0,.2,1); }
+    .tool-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+    .tool {
+      border: 1.5px solid var(--line); background: var(--bg); border-radius: var(--radius-sm);
+      padding: 8px 16px; font-size: .83rem; font-weight: 600; color: var(--text2);
+      display: flex; align-items: center; gap: 7px;
+      transition: border-color var(--ease), color var(--ease), transform var(--ease);
+    }
+    .tool:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .tool svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* ── Contact ───────────────────────────────────────────── */
+    .ct-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 30px; }
+    .ct-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 17px 20px;
+      transition: border-color var(--ease), transform var(--ease);
+    }
+    .ct-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .ct-icon {
+      width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+      background: rgba(37,99,235,.1); display: flex; align-items: center; justify-content: center;
+    }
+    .ct-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .ct-l { font-size: .72rem; color: var(--muted); margin-bottom: 2px; font-weight: 500; }
+    .ct-v { font-size: .9rem; font-weight: 600; }
+    .ct-v a { color: var(--accent); transition: color var(--ease); }
+    .ct-v a:hover { color: var(--accent2); }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    footer { border-top: 1px solid var(--line); padding: 26px 0; }
+    .ft-inner {
+      width: min(94%, var(--max)); margin: 0 auto; display: flex;
+      align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .ft-inner span { color: var(--muted); font-size: .84rem; }
+    .ft-links { display: flex; gap: 18px; }
+    .ft-links a { color: var(--muted); font-size: .84rem; transition: color var(--ease); }
+    .ft-links a:hover { color: var(--accent); }
+
+    /* ── Back to top ───────────────────────────────────────── */
+    #top-btn {
+      position: fixed; bottom: 26px; right: 26px; width: 42px; height: 42px;
+      border-radius: 50%; background: var(--accent); color: #fff; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 18px rgba(37,99,235,.38);
+      opacity: 0; transform: translateY(8px); transition: opacity var(--ease), transform var(--ease); z-index: 500;
+    }
+    #top-btn.show { opacity: 1; transform: none; }
+    #top-btn:hover { background: var(--accent2); }
+    #top-btn svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 1020px) {
+      .hero { grid-template-columns: 1fr 1fr; }
+      .side-card { display: none; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(3),.stat:nth-child(4) { border-top: 1px solid var(--line); }
+      .stat:nth-child(4) { border-right: none; }
+    }
+    @media (max-width: 740px) {
+      :root { --nav-h: 60px; }
+      .card { padding: 26px; }
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+      .hero-photo { order: -1; }
+      .hero-photo img { width: 150px; height: 150px; margin: 0 auto; }
+      .btn-row { justify-content: center; }
+      .hero-text p { margin-left: auto; margin-right: auto; }
+      .g2,.g3,.p2 { grid-template-columns: 1fr; }
+      .sk-grid { grid-template-columns: 1fr; }
+      .ct-grid { grid-template-columns: 1fr; }
+      .ft-inner { flex-direction: column; text-align: center; }
+      #nav-toggle { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+        background: var(--card); border-bottom: 1px solid var(--line);
+        padding: 14px 18px; flex-direction: column; gap: 2px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { text-align: left; border-radius: var(--radius-sm); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">BT.</div>
+    <div class="nav-links" id="nav-links">
+      <a href="#over-mij">Over mij</a>
+      <a href="#sprints">Sprints</a>
+      <a href="#waarde">Waarde</a>
+      <a href="#projecten">Projecten</a>
+      <a href="#skills">Skills</a>
+      <a href="#reflectie">Reflectie</a>
+      <a href="#contact">Contact</a>
+      <a href="Figma high fidelity (1).pdf" target="_blank" class="pill">Figma</a>
+      <a href="Curriculum Vitae_Berk Tanriverdio v2.pdf" target="_blank" class="pill">CV</a>
+    </div>
+    <button id="theme-toggle" aria-label="Wissel thema">
+      <svg id="t-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button id="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hero">
+    <div class="hero-photo">
+      <img src="berk-profiel.png" alt="Berk Tanriverdio" />
+    </div>
+    <div class="hero-text">
+      <div class="live-chip"><span class="dot"></span>HBO-ICT Student · Windesheim</div>
+      <h1>Berk<br><span class="grad">Tanriverdio</span></h1>
+      <p class="hero-sub"><span id="tw"></span></p>
+      <p>Student HBO-ICT met een brede aanpak: van gebruikersonderzoek en high fidelity ontwerpen tot werkende websites met AR. Ik lever concrete resultaten, zowel in teamverband als zelfstandig.</p>
+      <div class="btn-row">
+        <a class="btn btn-white" href="#sprints">Bekijk mijn werk</a>
+        <a class="btn btn-outline" href="#contact">Neem contact op</a>
+        <a class="btn btn-outline" href="Curriculum Vitae_Berk Tanriverdio v2.pdf" target="_blank">Download CV</a>
+      </div>
+    </div>
+    <div class="side-card">
+      <h3>Op deze website</h3>
+      <ul>
+        <li><span class="ck">✓</span>Wie ik ben en hoe ik werk</li>
+        <li><span class="ck">✓</span>Cycle 1 t/m 5, alle datapunten</li>
+        <li><span class="ck">✓</span>Bedrijfsproject 6Imports × Lowcode Academy</li>
+        <li><span class="ck">✓</span>Nevermore Academy met AR-website</li>
+        <li><span class="ck">✓</span>Vaardigheden, tools en reflectie</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Cycles afgerond</div></div>
+    <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Datapunten ingeleverd</div></div>
+    <div class="stat"><div class="stat-n">15+</div><div class="stat-l">Vaardigheden &amp; tools</div></div>
+    <div class="stat"><div class="stat-n">2</div><div class="stat-l">Projecten gebouwd</div></div>
+  </div>
+</div>
+
+<main>
+
+  <!-- Over mij -->
+  <section id="over-mij" class="card reveal">
+    <div class="s-label">Introductie</div>
+    <h2 class="s-title">Over mij</h2>
+    <div class="rule"></div>
+    <p class="s-sub">Ik ben Berk Tanriverdio, student HBO-ICT aan de Windesheim Hogeschool. Ik werk graag aan projecten waarbij design, techniek en gebruikersonderzoek samenkomen.</p>
+    <div class="g2">
+      <div class="box">
+        <h3>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Wie ben ik
+        </h3>
+        <p>Ik combineer analytisch denken met creatieve uitwerking. In groepsprojecten pak ik verantwoordelijkheid op en zorg ik dat mijn bijdrage aansluit op wat het team nodig heeft. In mijn individuele opdracht heb ik laten zien dat ik ook zelfstandig een volledig digitaal product van begin tot eind kan opleveren, van concept tot een live website met AR-functionaliteit.</p>
+      </div>
+      <div class="box">
+        <h3>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+          Hoe ik werk
+        </h3>
+        <ul>
+          <li>Gestructureerd en gericht op een concreet eindresultaat</li>
+          <li>Actief meedenken over verbeteringen en nieuwe oplossingen</li>
+          <li>Mijn werk onderbouwen met onderzoek en gebruikersinzichten</li>
+          <li>Ontwerpen omzetten in werkende, bruikbare producten</li>
+          <li>Open voor feedback en bereid om snel bij te sturen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sprintresultaten -->
+  <section id="sprints" class="card reveal">
+    <div class="s-label">Voortgang</div>
+    <h2 class="s-title">Sprintresultaten</h2>
+    <div class="rule"></div>
+    <p class="s-sub">Vier cycles, meer dan tien ingeleverde datapunten. Hieronder een overzicht van wat ik per week en per cycle heb bijgedragen en opgeleverd.</p>
+
+    <div class="cy-head blue">Cycle 1 en 2 · Groepsproject</div>
+    <div class="tl">
+
+      <article class="ti">
+        <div class="ti-badge">Cycle 1 · Week 1</div>
+        <h3>Escape room</h3>
+        <p>In de eerste week werkte ik mee aan een interactieve escape room. Ik had daarin zowel een technisch als een creatief aandeel. Aan de technische kant heb ik de Arduino werkend gemaakt met Python. Daarnaast heb ik de welkomstposter ontworpen en meegedacht over de opbouw van de puzzels. Het resultaat was een werkende technische basis en een visueel verzorgde entree die de sfeer van de escape room direct neerzette.</p>
+        <div class="tags"><span class="tag">Arduino</span><span class="tag">Python</span><span class="tag">Ontwerp</span><span class="tag">Poster</span></div>
+      </article>
+
+      <article class="ti">
+        <div class="ti-badge">Cycle 1 · Week 2</div>
+        <h3>Benchmarkonderzoek</h3>
+        <p>In deze week stond onderzoek centraal. Ik heb Google Agenda geanalyseerd en de sterke en zwakke punten in kaart gebracht. Samen met mijn team heb ik de SWOT-analyse opgesteld en de resultaten verwerkt in de gezamenlijke benchmarkanalyse. Dit leverde een goed onderbouwd vertrekpunt op voor de verdere ontwerpkeuzes in het project.</p>
+        <div class="tags"><span class="tag">Benchmark</span><span class="tag">Google Agenda</span><span class="tag">SWOT</span><span class="tag">Analyse</span></div>
+      </article>
+
+      <article class="ti">
+        <div class="ti-badge">Cycle 1 · Week 3</div>
+        <h3>Doelgroepanalyse</h3>
+        <p>Deze week was ik verantwoordelijk voor de volledige doelgroepanalyse in de design brief. Ik heb de context beschreven, de doelgroep gesegmenteerd en twee uitgewerkte persona's gemaakt voor zowel de primaire als secundaire gebruiker. Aanvullend heb ik een empathy map en een customer journey voor Kevin opgesteld, met een directe koppeling naar de ontwerpkeuzes die hieruit volgden.</p>
+        <div class="tags"><span class="tag">Persona's</span><span class="tag">Empathy map</span><span class="tag">Customer journey</span><span class="tag">Design brief</span></div>
+      </article>
+
+      <article class="ti">
+        <div class="ti-badge">Cycle 1 · Week 4</div>
+        <h3>Wireframes</h3>
+        <p>In week vier heb ik de complete gebruikersflow uitgewerkt in wireframes, van het beginscherm tot en met de bevestiging van een reservering. Ik heb feedback verzameld van twee medestudenten en de verbeteringen doorgevoerd van low naar mid fidelity. Het eindresultaat was een helder en iteratief uitgewerkte flow die direct bruikbaar was voor de volgende ontwerpstap.</p>
+        <div class="tags"><span class="tag">Wireframes</span><span class="tag">Gebruikersflow</span><span class="tag">Feedback</span><span class="tag">Iteratie</span></div>
+      </article>
+
+      <article class="ti">
+        <div class="ti-badge">Cycle 1 · Week 5</div>
+        <h3>Testen van high fidelity wireframes</h3>
+        <p>De laatste week van deze sprint stond in het teken van testen. Ik heb de wireframes klikbaar gemaakt, testcases opgezet en de high fidelity versie volledig doorlopen als gebruiker. De testinzichten maakten duidelijk welke onderdelen goed werkten en waar het ontwerp nog verbeterd kon worden.</p>
+        <div class="tags"><span class="tag">Usability testen</span><span class="tag">Testscenario's</span><span class="tag">High fidelity</span><span class="tag">Gebruikersinzichten</span></div>
+      </article>
+
+      <article class="ti green">
+        <div class="ti-badge green">Cycle 2 · Hackathon</div>
+        <h3>Navigator app voor Windesheim</h3>
+        <p>Tijdens de hackathon werkte ik met een team aan een navigatieapp voor eerstejaars en internationale studenten op Windesheim. Het idee was simpel maar nuttig: studenten zo snel mogelijk naar hun lokaal begeleiden. Ik heb het ontwerp in Figma uitgewerkt, de HTML-code geschreven, de gebruikersflow opgezet en meegewerkt aan het design journey document. We leverden een werkend concept op met een routescherm en een aankomstscherm dat bevestigt dat de bestemming bereikt is.</p>
+        <div class="tags"><span class="tag green">Hackathon</span><span class="tag green">Figma</span><span class="tag green">HTML/CSS</span><span class="tag green">Gebruikersflow</span></div>
+      </article>
+
+      <div class="cy-head purple" style="margin-top:8px;">Cycle 4 · Bedrijfsproject: 6Imports × Lowcode Academy</div>
+
+      <article class="ti purple">
+        <div class="ti-badge purple">Cycle 4 · Analyse</div>
+        <h3>Probleemanalyse en gebruikersonderzoek voor Lowcode Academy</h3>
+        <p>In cycle 4 werkte ik binnen het bedrijfsproject van 6Imports aan een nieuwe interface voor Lowcode Academy. Ik ben begonnen met een grondige analyse van de huidige interface om te begrijpen waar het schortte. Door gebruikersonderzoek uit te voeren kreeg ik inzicht in wat de eindgebruikers daadwerkelijk nodig hadden. Dat leverde een helder beeld op van de pijnpunten en kansen, wat als stevige basis diende voor de rest van het ontwerpproces.</p>
+        <div class="tags"><span class="tag purple">Probleemanalyse</span><span class="tag purple">Gebruikersonderzoek</span><span class="tag purple">6Imports</span><span class="tag purple">Lowcode Academy</span></div>
+      </article>
+
+      <article class="ti purple">
+        <div class="ti-badge purple">Cycle 4 · UX Research</div>
+        <h3>User persona's voor Lowcode Academy</h3>
+        <p>Vanuit het onderzoek heb ik concrete user persona's uitgewerkt die de doelgroep van Lowcode Academy goed vertegenwoordigen. Per persona beschreef ik het gedrag, de doelen, de frustraties en de context, allemaal direct gekoppeld aan de uitdagingen die we in de interface zagen. De persona's gaven het team een gemeenschappelijk beeld van de gebruiker en maakten het makkelijker om ontwerpkeuzes te onderbouwen.</p>
+        <div class="tags"><span class="tag purple">User persona's</span><span class="tag purple">UX Research</span><span class="tag purple">Doelgroep</span><span class="tag purple">Design thinking</span></div>
+      </article>
+
+      <article class="ti purple">
+        <div class="ti-badge purple">Cycle 4 · Ontwerp</div>
+        <h3>Schetsen en high fidelity ontwerpen voor Lowcode Academy</h3>
+        <p>Na het onderzoek ben ik overgegaan op ontwerpen. Ik begon met schetsronden om snel ideeën te verkennen, verwerkte de feedback die ik hierop ontving en werkte de interface vervolgens volledig uit als high fidelity prototype in Figma. Het eindresultaat is een professioneel uitgewerkt ontwerp dat klaar is voor overdracht aan de opdrachtgever en als basis kan dienen voor de daadwerkelijke bouw van de interface.</p>
+        <div class="tags"><span class="tag purple">Schetsen</span><span class="tag purple">High fidelity</span><span class="tag purple">Figma</span><span class="tag purple">UI Design</span></div>
+      </article>
+
+      <div class="cy-head purple" style="margin-top:8px;">Cycle 5 · Individuele opdracht: Nevermore Academy</div>
+
+      <article class="ti purple">
+        <div class="ti-badge purple">Cycle 5 · Individueel</div>
+        <h3>Nevermore Academy: volledig gecodeerde website met AR</h3>
+        <p>Voor mijn individuele opdracht heb ik van begin tot eind zelfstandig een complete website gebouwd, geïnspireerd op de Netflix-serie Wednesday. De site heeft een volledige navigatiestructuur met een homepage, een opleidingenpagina met live filterfunctie op categorie, een geschiedenispagina, een nieuwspagina en een contactpagina. Het unieke onderdeel is de AR-functie: zodra je de camera opent op de site verschijnt er een zwevend dagboek van Nevermore Academy in je echte ruimte. De site is gepubliceerd via GitHub Pages en live te bekijken.</p>
+        <div class="tags">
+          <span class="tag purple">HTML / CSS / JavaScript</span>
+          <span class="tag purple">AR via WebXR</span>
+          <span class="tag purple">GitHub Pages</span>
+          <span class="tag purple">Wednesday / Netflix</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Toegevoegde waarde -->
+  <section id="waarde" class="card reveal">
+    <div class="s-label">Rol &amp; impact</div>
+    <h2 class="s-title">Mijn toegevoegde waarde</h2>
+    <div class="rule"></div>
+    <p class="s-sub">Ik probeer niet alleen mijn eigen taken goed te doen, maar ook het team verder te helpen met overzicht, structuur en producten die direct bruikbaar zijn.</p>
+    <div class="g3">
+      <div class="vbox">
+        <div class="vicon" style="background:rgba(37,99,235,.1);">
+          <svg viewBox="0 0 24 24" stroke="#2563eb"><path d="M9 18h6M10 22h4M12 2a7 7 0 017 7c0 2.6-1.4 4.9-3.5 6.2V17H8.5v-1.8C6.4 13.9 5 11.6 5 9a7 7 0 017-7z"/></svg>
+        </div>
+        <h3>Meedenken</h3>
+        <p>Ik denk actief mee over ontwerpkeuzes, mogelijke verbeteringen en manieren om het project sterker te maken, ook buiten mijn eigen taken.</p>
+      </div>
+      <div class="vbox">
+        <div class="vicon" style="background:rgba(16,185,129,.1);">
+          <svg viewBox="0 0 24 24" stroke="#10b981"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Uitwerken</h3>
+        <p>Van analyse en schets tot high fidelity prototype en werkende code. Ik zet ideeën om in concrete resultaten die het team of de opdrachtgever direct kan gebruiken.</p>
+      </div>
+      <div class="vbox">
+        <div class="vicon" style="background:rgba(124,58,237,.1);">
+          <svg viewBox="0 0 24 24" stroke="#7c3aed"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M16 3.13a4 4 0 010 7.75M21 21v-2a4 4 0 00-3-3.85"/></svg>
+        </div>
+        <h3>Samenwerken</h3>
+        <p>Ik werk prettig samen en communiceer duidelijk. Mijn bijdrage sluit aan op wat het team nodig heeft, niet alleen op wat ik zelf wil doen.</p>
+      </div>
+    </div>
+    <div class="g2" style="margin-top:20px;">
+      <div class="box">
+        <h3>
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Mijn rol in de projecten
+        </h3>
+        <p>Over vier cycles heb ik in uiteenlopende rollen gewerkt. In de groepsprojecten pakte ik onderzoek, ontwerp, wireframes en code op. Bij het bedrijfsproject voor 6Imports werkte ik in een professionele opdrachtgeverscontext en leverde ik van analyse tot high fidelity prototype. In mijn individuele opdracht deed ik alles zelf, van concept tot een live website met werkende AR.</p>
+      </div>
+      <div class="box">
+        <h3>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Waar mijn kracht ligt
+        </h3>
+        <p>Mijn kracht zit in het verbinden van onderzoek en uitvoering. Ik kan gebruikersinzichten vertalen naar ontwerpen en ontwerpen omzetten in werkende producten. Dat bewijs ik elke cycle opnieuw, of het nu een SWOT-analyse is, een high fidelity Figma-prototype of een gepubliceerde website met AR-ervaring.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projecten -->
+  <section id="projecten" class="card reveal">
+    <div class="s-label">Portfolio</div>
+    <h2 class="s-title">Projecten</h2>
+    <div class="rule"></div>
+    <p class="s-sub">De belangrijkste projecten per cycle, van groepswerk in een schoolcontext tot een bedrijfsproject en een volledig zelfstandig gebouwde website.</p>
+
+    <!-- Nevermore uitgelicht -->
+    <div class="s-label purple" style="margin-bottom:12px;">Uitgelicht · Cycle 5</div>
+    <article class="pcard" style="margin-bottom:26px;">
+      <div class="pcard-top purple">
+        <div class="ar-chip"><span class="d"></span>AR ingebouwd</div>
+        <div class="pcard-cat purple">Individueel · Cycle 5 · HTML / CSS / JS / WebXR</div>
+        <h3>Nevermore Academy: website met Augmented Reality</h3>
+      </div>
+      <div class="pcard-body">
+        <p>Voor mijn individuele opdracht heb ik een complete thematische website gebouwd, gebaseerd op de fictieve Nevermore Academy uit de Netflix-serie Wednesday. De site heeft een homepage, een opleidingenpagina met live filterfunctie, een geschiedenispagina, een nieuwspagina en een contactpagina. Het unieke hoogtepunt is de AR-functie: via de camera van je telefoon verschijnt er een zwevend dagboek van Nevermore Academy in je echte ruimte.</p>
+        <p>De site is gebouwd met HTML, CSS en JavaScript, de AR werkt via WebXR en model-viewer, en alles is live gepubliceerd via GitHub Pages.</p>
+        <p><a href="https://berktanriverdio24.github.io/Nevermore-academy/index.html" target="_blank" style="color:var(--purple);font-weight:700;">berktanriverdio24.github.io/Nevermore-academy ↗</a></p>
+        <div class="p2" style="margin-top:16px;">
+          <div class="img-wrap dark">
+            <img src="nevermore-home.png" alt="Nevermore Academy homepage" />
+            <div class="img-cap">Homepage met gothic sfeer en de slogan "Waar gewone leerlingen niet thuishoren".</div>
+          </div>
+          <div class="img-wrap dark">
+            <img src="nevermore-opleidingen.png" alt="Nevermore Academy opleidingen" />
+            <div class="img-cap">Opleidingenpagina met live filterknop op categorie zoals Kunsten, Sport en Wetenschappen.</div>
+          </div>
+        </div>
+        <div class="p2">
+          <div class="img-wrap dark">
+            <img class="pad" src="nevermore-ar-ruimte.png" alt="AR dagboek in de ruimte" />
+            <div class="img-cap">AR in actie: het Nevermore-dagboek zweeft via WebXR in de echte ruimte.</div>
+          </div>
+          <div class="img-wrap dark">
+            <img class="pad" src="nevermore-ar-mobiel.png" alt="AR mobiele weergave" />
+            <div class="img-cap">Mobiel: de knop "Bekijk in jouw ruimte" activeert de camera-ervaring.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Cycle 4 -->
+    <div class="s-label purple" style="margin-bottom:12px;">Cycle 4 · Bedrijfsproject</div>
+    <article class="pcard" style="margin-bottom:26px;">
+      <div class="pcard-top purple">
+        <div class="pcard-cat purple">Groep · Cycle 4 · UX Design · Figma</div>
+        <h3>Nieuwe interface voor Lowcode Academy, 6Imports</h3>
+      </div>
+      <div class="pcard-body">
+        <p>Als onderdeel van een bedrijfsproject voor 6Imports hebben wij een volledig nieuw interfaceontwerp gemaakt voor opdrachtgever Lowcode Academy. Ik heb de huidige interface geanalyseerd, gebruikersonderzoek uitgevoerd, user persona's uitgewerkt, schetsronden gedaan en het resultaat uitgewerkt als high fidelity prototype in Figma. Het ontwerp is overdraagbaar aan de opdrachtgever en klaar voor doorontwikkeling.</p>
+        <div class="tags" style="margin-top:14px;">
+          <span class="tag purple">Analyse</span>
+          <span class="tag purple">User persona's</span>
+          <span class="tag purple">Schetsen</span>
+          <span class="tag purple">High fidelity in Figma</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Cycle 1 & 2 -->
+    <div class="s-label" style="margin-bottom:12px;">Cycle 1 en 2 · Groepsproject</div>
+    <div class="g2">
+      <article class="pcard">
+        <div class="pcard-top blue">
+          <div class="pcard-cat blue">Hackathon · Cycle 2</div>
+          <h3>Navigator app voor Windesheim</h3>
+        </div>
+        <div class="pcard-body">
+          <p>Navigatieapp voor eerstejaars studenten op Windesheim. Ik heb het Figma-ontwerp gemaakt, de HTML-code geschreven en de gebruikersflow uitgewerkt.</p>
+          <div class="p2">
+            <div class="img-wrap">
+              <img class="pad" src="navigator-route-scherm.png" alt="Routescherm" />
+              <div class="img-cap">Routescherm</div>
+            </div>
+            <div class="img-wrap">
+              <img class="pad" src="navigator-aangekomen-scherm.png" alt="Aankomstscherm" />
+              <div class="img-cap">Aankomstscherm</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard-top blue">
+          <div class="pcard-cat blue">Technisch &amp; Creatief · Cycle 1</div>
+          <h3>Escape room</h3>
+        </div>
+        <div class="pcard-body">
+          <p>Interactieve escape room waarbij ik de Arduino werkend maakte met Python en de welkomstposter ontwierp.</p>
+          <div class="img-wrap">
+            <img class="pad" src="escape-room-poster.png" alt="Welkomstposter escape room" />
+            <div class="img-cap">Welkomstposter</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard-top blue">
+          <div class="pcard-cat blue">Onderzoek · Cycle 1</div>
+          <h3>Benchmark &amp; SWOT</h3>
+        </div>
+        <div class="pcard-body">
+          <p>Benchmarkonderzoek naar Google Agenda met een SWOT-analyse als onderbouwing voor de ontwerprichting.</p>
+          <div class="img-wrap">
+            <img class="pad" src="swot-analyse.png" alt="SWOT-analyse" />
+            <div class="img-cap">SWOT-analyse</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard-top blue">
+          <div class="pcard-cat blue">UX Research · Cycle 1</div>
+          <h3>Doelgroepanalyse</h3>
+        </div>
+        <div class="pcard-body">
+          <p>Persona's, empathy map en customer journey als inhoudelijke basis voor de ontwerpkeuzes in het project.</p>
+          <div class="p2">
+            <div class="img-wrap">
+              <img class="pad" src="empathy-map.png" alt="Empathy map" />
+              <div class="img-cap">Empathy map</div>
+            </div>
+            <div class="img-wrap">
+              <img class="pad" src="customer-journey-map.png" alt="Customer journey" />
+              <div class="img-cap">Customer journey</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="s-label" style="margin-top:36px; margin-bottom:12px;">Wireframes · Cycle 1</div>
+    <div class="g3">
+      <div class="img-wrap">
+        <img class="pad" src="beginscherm-wireframe.png" alt="Beginscherm" />
+        <div class="img-cap">Beginscherm: inloggen, registreren of als gast verdergaan.</div>
+      </div>
+      <div class="img-wrap">
+        <img class="pad" src="home-screen-wireframe.png" alt="Home screen" />
+        <div class="img-cap">Home screen: locatie en beschikbare ruimtes in één oogopslag.</div>
+      </div>
+      <div class="img-wrap">
+        <img class="pad" src="detail-wireframe-studio-a.png" alt="Detailpagina" />
+        <div class="img-cap">Detailpagina: faciliteiten, reviews, tijden en reserveerknop.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="card reveal">
+    <div class="s-label">Competenties</div>
+    <h2 class="s-title">Vaardigheden en tools</h2>
+    <div class="rule"></div>
+    <p class="s-sub">Een overzicht van de vaardigheden en tools die ik over vier cycles heb ingezet en verder ontwikkeld.</p>
+    <div class="sk-grid">
+      <div>
+        <div class="sk-row"><span class="sk-name">Figma, UI/UX Design</span><span class="sk-pct">85%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-pct="85"></div></div>
+      </div>
+      <div>
+        <div class="sk-row"><span class="sk-name">HTML / CSS / JavaScript</span><span class="sk-pct">80%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-pct="80"></div></div>
+      </div>
+      <div>
+        <div class="sk-row"><span class="sk-name">UX Research &amp; Analyse</span><span class="sk-pct">82%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-pct="82"></div></div>
+      </div>
+      <div>
+        <div class="sk-row"><span class="sk-name">Python / Arduino</span><span class="sk-pct">60%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-pct="60"></div></div>
+      </div>
+      <div>
+        <div class="sk-row"><span class="sk-name">Samenwerken &amp; Communiceren</span><span class="sk-pct">90%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-pct="90"></div></div>
+      </div>
+      <div>
+        <div class="sk-row"><span class="sk-name">Presenteren</span><span class="sk-pct">72%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-pct="72"></div></div>
+      </div>
+    </div>
+    <div class="tool-list">
+      <span class="tool"><svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M12 8v8M8 12h8"/></svg>Figma</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>HTML / CSS / JS</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Python</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Arduino</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M2 12c0 4.4 4.5 8 10 8s10-3.6 10-8M2 12c0-4.4 4.5-8 10-8s10 3.6 10 8"/></svg>WebXR / AR</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg>SQL</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Wireframing</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>User persona's</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Usability testen</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>Canva</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Customer journey</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>SWOT-analyse</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Presenteren</span>
+      <span class="tool"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Benchmark</span>
+    </div>
+  </section>
+
+  <!-- Reflectie -->
+  <section id="reflectie" class="card reveal">
+    <div class="s-label">Leerproces</div>
+    <h2 class="s-title">Reflectie en ontwikkeling</h2>
+    <div class="rule"></div>
+    <p class="s-sub">Terugkijken op vier cycles en zien waar ik ben gegroeid, en wat er nog te leren valt.</p>
+    <div class="g2">
+      <div class="box">
+        <h3>
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+          Wat ik heb geleerd
+        </h3>
+        <p>Ik heb geleerd hoe je ontwerpkeuzes echt onderbouwt, niet vanuit een gevoel maar vanuit onderzoek en gebruikersinzichten. Feedback verwerken gaat me ook beter af; ik zie het nu als een verbetering in plaats van kritiek. De individuele opdracht was misschien wel het leerzaamste: daar deed ik alles zelf en dat gaf me veel vertrouwen in mijn eigen kunnen, van codering tot AR-implementatie en publicatie.</p>
+      </div>
+      <div class="box">
+        <h3>
+          <svg viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          Waar ik nog in wil groeien
+        </h3>
+        <p>Ik wil mijn werk beter leren presenteren richting een opdrachtgever en mijn ontwerpkeuzes nog scherper kunnen toelichten. Technisch wil ik me verder verdiepen in JavaScript-animaties en geavanceerdere interacties. Ook wil ik leren hoe ik testresultaten sneller kan vertalen naar concrete aanpassingen in een ontwerp.</p>
+      </div>
+    </div>
+    <div class="box" style="margin-top:20px;">
+      <h3>
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Conclusie
+      </h3>
+      <p>Vier cycles, meer dan tien datapunten en twee projecten die echt werken. Ik heb laten zien dat ik breed inzetbaar ben: van gebruikersonderzoek en persona's tot werkende code en AR-ervaringen. Mijn kracht zit in het verbinden van die werelden: ik analyseer, ontwerp en bouw. Het bedrijfsproject voor 6Imports heeft me geleerd hoe het voelt om in een professionele context te werken en een opdrachtgever echt te bedienen. De Nevermore Academy-opdracht heeft me bewezen dat ik ook zelfstandig een volledig digitaal product kan realiseren.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="card reveal">
+    <div class="s-label">Bereikbaar</div>
+    <h2 class="s-title">Contact</h2>
+    <div class="rule"></div>
+    <p class="s-sub">Vragen over mijn werk, een samenwerking of gewoon kennismaken? Stuur me gerust een bericht.</p>
+    <div class="ct-grid">
+      <div class="ct-item">
+        <div class="ct-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div><div class="ct-l">Naam</div><div class="ct-v">Berk Tanriverdio</div></div>
+      </div>
+      <div class="ct-item">
+        <div class="ct-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="ct-l">E-mail</div><div class="ct-v"><a href="mailto:berk_1009@hotmail.com">berk_1009@hotmail.com</a></div></div>
+      </div>
+      <div class="ct-item">
+        <div class="ct-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div><div class="ct-l">Instagram</div><div class="ct-v"><a href="https://instagram.com/berkbt_" target="_blank">@berkbt_</a></div></div>
+      </div>
+      <div class="ct-item">
+        <div class="ct-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div>
+        <div><div class="ct-l">Nevermore Academy</div><div class="ct-v"><a href="https://berktanriverdio24.github.io/Nevermore-academy/index.html" target="_blank">Bekijk live ↗</a></div></div>
+      </div>
+      <div class="ct-item">
+        <div class="ct-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div><div class="ct-l">Figma ontwerp</div><div class="ct-v"><a href="Figma high fidelity (1).pdf" target="_blank">Bekijk PDF ↗</a></div></div>
+      </div>
+      <div class="ct-item">
+        <div class="ct-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+        <div><div class="ct-l">Curriculum Vitae</div><div class="ct-v"><a href="Curriculum Vitae_Berk Tanriverdio v2.pdf" target="_blank">Download CV</a></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="ft-inner">
+    <span>© 2026 Berk Tanriverdio</span>
+    <div class="ft-links">
+      <a href="https://berktanriverdio24.github.io/Nevermore-academy/index.html" target="_blank">Nevermore Academy</a>
+      <a href="Figma high fidelity (1).pdf" target="_blank">Figma</a>
+      <a href="Curriculum Vitae_Berk Tanriverdio v2.pdf" target="_blank">CV</a>
+      <a href="mailto:berk_1009@hotmail.com">E-mail</a>
+    </div>
+  </div>
+</footer>
+
+<button id="top-btn" aria-label="Terug naar boven">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  /* theme */
+  const html = document.documentElement;
+  const ti   = document.getElementById('t-icon');
+  const applyIcon = t => {
+    ti.innerHTML = t === 'dark'
+      ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+      : '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+  };
+  const saved = localStorage.getItem('theme') || 'light';
+  html.setAttribute('data-theme', saved); applyIcon(saved);
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const n = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', n); applyIcon(n); localStorage.setItem('theme', n);
+  });
+
+  /* mobile nav */
+  const nb = document.getElementById('nav-toggle');
+  const nl = document.getElementById('nav-links');
+  nb.addEventListener('click', () => {
+    const o = nl.classList.toggle('open');
+    nb.classList.toggle('open', o); nb.setAttribute('aria-expanded', o);
+  });
+  nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nl.classList.remove('open'); nb.classList.remove('open'); }));
+
+  /* scroll progress */
+  const bar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    bar.style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+  }, { passive: true });
+
+  /* back to top */
+  const tb = document.getElementById('top-btn');
+  window.addEventListener('scroll', () => tb.classList.toggle('show', window.scrollY > 400), { passive: true });
+  tb.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* reveal */
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } }), { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  /* active nav */
+  const secs = document.querySelectorAll('section[id]');
+  const nas  = document.querySelectorAll('.nav-links a[href^="#"]');
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { nas.forEach(a => a.classList.remove('active')); const m = document.querySelector(`.nav-links a[href="#${e.target.id}"]`); if (m) m.classList.add('active'); }
+  }), { rootMargin: '-40% 0px -55% 0px' }).observe !== undefined && secs.forEach(s => new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { nas.forEach(a => a.classList.remove('active')); const m = document.querySelector(`.nav-links a[href="#${e.target.id}"]`); if (m) m.classList.add('active'); } }), { rootMargin: '-40% 0px -55% 0px' }).observe(s));
+
+  /* skill bars */
+  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.sk-fill').forEach(f => f.style.width = f.dataset.pct + '%'); so.unobserve(e.target); } }), { threshold: 0.3 });
+  const ss = document.getElementById('skills'); if (ss) so.observe(ss);
+
+  /* typewriter */
+  const words = ['HBO-ICT Student','UX Designer','Front-end Developer','AR Developer','Probleemoplosser'];
+  let wi=0,ci=0,del=false;
+  const tw = document.getElementById('tw');
+  function type() {
+    const w = words[wi];
+    tw.textContent = del ? w.slice(0,ci--) : w.slice(0,ci++);
+    if (!del && ci > w.length) { del=true; setTimeout(type,1500); return; }
+    if (del && ci < 0) { del=false; wi=(wi+1)%words.length; }
+    setTimeout(type, del ? 48 : 88);
+  }
+  type();
+
+  /* counters */
+  document.querySelectorAll('.stat-n').forEach(el => {
+    const t = parseFloat(el.textContent.replace('+','')), plus = el.textContent.includes('+');
+    let c=0, s=t/40;
+    const tm = setInterval(() => { c=Math.min(c+s,t); el.textContent=Math.round(c)+(plus&&c>=t?'+':''); if(c>=t) clearInterval(tm); }, 30);
+  });
+</script>
+</body>
+</html>
